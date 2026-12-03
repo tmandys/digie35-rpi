@@ -1,16 +1,16 @@
 Package: rpi-digie35
-Version: 0.6
+Version: 0.7
 Maintainer: Tomas Mandys <tma@2p.cz>
 Architecture: all
 Description: Stuff required for Digie35
-Depends: acl, autoconf, avahi-daemon, autopoint, chromium-browser | chromium, dcraw, dh-python, code, crudini, evtest,
+Depends: acl, autoconf, avahi-daemon, autopoint, chromium-browser | chromium, dcraw, dh-python, code, crudini, debmake, evtest,
   ffmpeg, fuse3 | fuse, geeqie, gettext, git, git-gui,
   gphoto2, gpicview, gtkam, imagemagick, inotify-tools, i2c-tools, lftp,
   libgl1-mesa-dri, libltdl-dev, libusb-dev, libusb-1.0-0-dev, libexif-dev, libopencv-dev, libpopt-dev, libxml2-dev, libjpeg-dev,
   log2ram, make, mc, net-tools, nginx, numlockx, python3, python3-gpiozero,
   python3-libcamera, python3-matplotlib, python3-opencv, python3-pip, python3-rpi-lgpio, python3-scipy, python3-simplejson, python3-urwid, python3-yaml, python3-venv,
   raspi-config, rpi-eeprom, raspi-utils, realvnc-vnc-server, rpi-connect, samba, screen, smbclient, ssh, swig, sysstat,
-  telnet, tmux, usbutils, ustreamer, v4l-utils, valgrind, vim,
+  sudo, telnet, tmux, usbutils, ustreamer, util-linux-extra, v4l-utils, valgrind, vim,
   wireshark, wvkbd, xrdp
 Recommends: raspi-gpio, pigpio, pigpio-tools, nvme-cli, smartmontools, pciutils, gpiod, lsof, rsync
 Suggests: darktable, rawtherapee

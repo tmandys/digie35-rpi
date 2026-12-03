@@ -39,10 +39,14 @@ sudo install -d -m 0755 /etc/apt/keyrings
 # is already configured in a .sources file.
 
 # log2ram: RAM-backed /var/log to reduce SD writes.
-curl -fsSL https://azlux.fr/repo.gpg -o /tmp/digie35-azlux.gpg
-sudo install -m 0644 /tmp/digie35-azlux.gpg /etc/apt/keyrings/azlux.gpg
-rm -f /tmp/digie35-azlux.gpg
-echo "deb [signed-by=/etc/apt/keyrings/azlux.gpg] https://packages.azlux.fr/debian/ $VERSION_CODENAME main" | sudo tee /etc/apt/sources.list.d/azlux.list
+# Bookworm needs Azlux; Trixie provides log2ram in the standard Debian repository.
+# APT installs log2ram automatically as a dependency of rpi-digie35.
+if [ "$VERSION_CODENAME" = "bookworm" ]; then
+    curl -fsSL https://azlux.fr/repo.gpg -o /tmp/digie35-azlux.gpg
+    sudo install -m 0644 /tmp/digie35-azlux.gpg /etc/apt/keyrings/azlux.gpg
+    rm -f /tmp/digie35-azlux.gpg
+    echo "deb [signed-by=/etc/apt/keyrings/azlux.gpg] https://packages.azlux.fr/debian/ $VERSION_CODENAME main" | sudo tee /etc/apt/sources.list.d/azlux.list
+fi
 
 # Digie35
 url=https://repos.digie35.com/debian

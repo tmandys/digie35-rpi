@@ -20,6 +20,7 @@ gpg --batch --import "$private_key"
 # All packages are architecture-independent, published through the ARM64 index.
 packages_subdir=main/binary-arm64
 mkdir -p "$stage/$packages_subdir"
+mkdir -p "$repo_dir/pool/main"
 (cd "$repo_dir" && dpkg-scanpackages -m pool/) > "$stage/$packages_subdir/Packages"
 gzip -9 -c "$stage/$packages_subdir/Packages" > "$stage/$packages_subdir/Packages.gz"
 

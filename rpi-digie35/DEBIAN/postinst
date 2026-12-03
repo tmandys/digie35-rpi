@@ -19,6 +19,11 @@ chown -h "pi:$pi_group" /home/pi /home/pi/.vimrc /home/pi/.tmux.conf
 
 CONFIG=/boot/firmware/config.txt
 
+# The package installs the pi NOPASSWD rule with root ownership and mode 0440.
+# Validate both the supplied fragment and its inclusion in the system policy.
+visudo -cf /etc/sudoers.d/099-digie35-pi
+visudo -c
+
 if [ ! -f "$CONFIG" ]; then
     CONFIG=/boot/config.txt
     if [ ! -f "$CONFIG" ]; then

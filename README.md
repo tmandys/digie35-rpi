@@ -34,7 +34,8 @@ sudo apt install ./rpi-digie35_0.6-0_all.deb
 
 Replace `RPI_IP` and the filename as appropriate. Run the installation from the
 directory containing the transferred file. APT resolves dependencies from the
-Pi's configured repositories; the external log2ram repository is still required.
+Pi's configured repositories. On Bookworm, add the external Azlux repository for
+log2ram first; Trixie provides log2ram in the standard Debian repository.
 The local `.deb` does not require adding the Digie35 APT repository or its key.
 Installation runs `postinst`, including hostname setup; reboot afterwards.
 
@@ -44,8 +45,13 @@ repository and requires the existing keys in `pgp/`.
 ## Raspberry Pi OS Bookworm and Trixie
 
 The package targets Raspberry Pi OS (64-bit) with an existing `pi` user.
-Enable the external log2ram repository before installing; log2ram is not in
-the standard Debian/Raspberry Pi package indexes.
+It enables passwordless sudo for `pi` through `/etc/sudoers.d/099-digie35-pi`
+(`pi ALL=(ALL:ALL) NOPASSWD: ALL`). The file is installed as root with mode 0440,
+and `postinst` validates the sudoers configuration with `visudo`. Local edits to
+this conffile are handled by dpkg on upgrades. No sudo group change is needed.
+On Bookworm, enable the external Azlux repository for log2ram before installing.
+On Trixie, log2ram is available in the standard Debian repository, so adding
+Azlux is unnecessary. APT installs log2ram automatically as a package dependency.
 
 - `chromium-browser | chromium` and `fuse3 | fuse` allow either package name;
   FUSE 2 and FUSE 3 tools are not required simultaneously.

@@ -33,6 +33,7 @@ cp -R "$dir/$name" "$stage/$name"
 sed -i "s/^Version: .*/Version: $version-$release/" "$stage/$name/DEBIAN/control"
 chmod 755 "$stage/$name/DEBIAN/postinst" "$stage/$name/usr/lib/rpi-digie35/patch-eeprom-config.sh"
 chmod 755 "$stage/$name/usr/bin/digie35-set-hostname"
+chmod 440 "$stage/$name/etc/sudoers.d/099-digie35-pi"
 # Do not embed the build machine's UID/GID. postinst assigns packaged home
 # files to the target pi account, whose numeric IDs may differ between systems.
 dpkg-deb --root-owner-group --build "$stage/$name" "$stage/package.deb"

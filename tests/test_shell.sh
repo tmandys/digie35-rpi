@@ -14,6 +14,17 @@ cp "$fixture/eeprom" "$fixture/first"
 sh "$root/rpi-digie35/usr/lib/rpi-digie35/patch-eeprom-config.sh" "$fixture/eeprom"
 cmp "$fixture/eeprom" "$fixture/first"
 
+# The sudoers policy is shipped as a conffile; real syntax validation runs on
+# Linux when visudo is available (postinst also validates on the target Pi).
+sudoers="$root/rpi-digie35/etc/sudoers.d/099-digie35-pi"
+grep -qx 'pi ALL=(ALL:ALL) NOPASSWD: ALL' "$sudoers"
+grep -qx '/etc/sudoers.d/099-digie35-pi' "$root/rpi-digie35/DEBIAN/conffiles"
+if command -v visudo >/dev/null 2>&1; then
+    visudo -cf "$sudoers"
+else
+    echo 'SKIP: sudoers syntax validation (visudo not installed)'
+fi
+
 # Exercise the ownership setup before boot configuration with mocked accounts
 # and chown: the target group must come from pi, not from the build machine.
 mkdir -p "$fixture/ownership-bin"
@@ -80,6 +91,11 @@ sed -n 's/^Version: //p' "$2/DEBIAN/control" > "$3"
 [ -x "$2/usr/lib/rpi-digie35/patch-eeprom-config.sh" ]
 [ -x "$2/usr/bin/digie35-set-hostname" ]
 [ ! -f "$2/DEBIAN/patch-eeprom-config.sh" ]
+# Git Bash on Windows does not implement POSIX chmod bits.
+case "$(uname -s)" in
+    MINGW*|MSYS*) ;;
+    *) [ "$(stat -c '%a' "$2/etc/sudoers.d/099-digie35-pi")" = 440 ] ;;
+esac
 EOF
 chmod +x "$fixture/bin/dpkg-deb"
 PATH="$fixture/bin:$PATH"

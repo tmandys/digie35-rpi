@@ -1,0 +1,2 @@
+# Digie35 appliance administrator: allow pi to use sudo without a password.
+pi ALL=(ALL:ALL) NOPASSWD: ALL
